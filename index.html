@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23dc2626'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23ffffff'%3E1$%3C/text%3E%3C/svg%3E" />
+  <title>ون دولار صيدا | كل شيء بـ 1$ — صيدا، درعا</title>
+  <meta name="description" content="متجر ون دولار صيدا في صيدا، درعا — كل ما يحتاجه منزلك بسعر موحد 1$ فقط: أدوات منزلية ومطبخ، هدايا، إكسسوارات، ألعاب وقرطاسية مع توصيل سريع." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ون دولار صيدا | كل شيء بـ 1$ — صيدا، درعا" />
+  <meta property="og:description" content="كل قطعة في المتجر بسعر 1$ فقط! أدوات منزلية، هدايا، إكسسوارات، وقرطاسية في صيدا، درعا." />
+  <meta property="og:locale" content="ar_SY" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "ون دولار صيدا",
+    "description": "متجر ون دولار صيدا — جميع المنتجات بسعر موحد 1 دولار في صيدا، درعا.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "صيدا",
+      "addressRegion": "درعا",
+      "addressCountry": "SY"
+    },
+    "areaServed": ["صيدا", "أم المياذن", "نصيب", "درعا المحطة", "درعا البلد"],
+    "currenciesAccepted": "USD, SYP",
+    "paymentAccepted": "الدفع عند الاستلام، شام كاش"
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-padding-top: 92px; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #111827;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-red-100 selection:text-red-700">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-red-600 text-white text-xs sm:text-sm font-extrabold py-2.5 px-4 text-center shadow-sm">
+    <span id="announcementText">🔥 أهلاً بكم في ون دولار صيدا — كل قطعة في المتجر بـ 1$ فقط!</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#hero" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-red-600 text-white font-black flex items-center justify-center text-base sm:text-lg shadow-md shadow-red-600/25">
+          1$
+        </div>
+        <div>
+          <p class="text-base sm:text-lg font-black text-slate-900 leading-tight">ون دولار صيدا</p>
+          <p class="text-[11px] text-red-600 font-bold">كل شيء بـ 1$ • صيدا، درعا</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-700">
+        <a href="#catalog" class="hover:text-red-600 transition">المنتجات</a>
+        <a href="#info" class="hover:text-red-600 transition">معلومات المتجر والتوصيل</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="openCartBtn" type="button" aria-label="فتح سلة الطلبات" class="relative px-3.5 sm:px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer shadow-md shadow-red-600/20">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>السلة</span>
+          <span id="cartCountBadge" class="px-1.5 py-0.5 rounded-md bg-white text-red-600 text-xs font-black">0</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="فتح القائمة الجانبية" class="md:hidden p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 cursor-pointer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-bold">
+      <a href="#catalog" class="block py-2 px-3 rounded-lg hover:bg-red-50 text-slate-800">المنتجات</a>
+      <a href="#info" class="block py-2 px-3 rounded-lg hover:bg-red-50 text-slate-800">معلومات المتجر والتوصيل</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="bg-white border-b border-slate-200 py-10 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-600 text-xs font-extrabold">
+          <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+          <span>سعر موحد ومنافس — كل قطعة بـ 1$ فقط</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black leading-tight text-slate-900">
+          متجر <span class="text-red-600">ون دولار صيدا</span>
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+          تشكيلة متجددة يومياً من الأدوات المنزلية والمطبخ، الهدايا، الإكسسوارات، والألعاب والقرطاسية بسعر موحد <strong>1$ فقط للقطعة</strong> داخل صيدا، درعا. اطلب مباشرة عبر واتساب مع توصيل سريع لباب بيتك.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#catalog" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm flex items-center gap-2 transition shadow-md shadow-red-600/20">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            <span>تصفح منتجات 1$</span>
+          </a>
+          <div id="heroRatePill" class="hidden px-4 py-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 text-xs sm:text-sm font-extrabold"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-gradient-to-br from-red-600 to-red-700 text-white p-6 shadow-xl shadow-red-600/15 space-y-4">
+          <div class="flex items-center justify-between border-b border-white/20 pb-3">
+            <span class="text-sm font-black">ليش ون دولار صيدا؟</span>
+            <span class="px-3 py-1 rounded-full bg-white text-red-600 text-xs font-black">1$ موحد</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm space-y-1">
+              <p class="font-extrabold text-sm">💵 سعر ثابت 1$</p>
+              <p class="text-red-100">وضوح تام بالسعر بالدولار والليرة السورية</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm space-y-1">
+              <p class="font-extrabold text-sm">⚡ توصيل سريع</p>
+              <p class="text-red-100">خلال 30 – 120 دقيقة في صيدا وريف درعا</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm space-y-1">
+              <p class="font-extrabold text-sm">📦 بضاعة يومية</p>
+              <p class="text-red-100">أصناف جديدة تُضاف يومياً للمتجر</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm space-y-1">
+              <p class="font-extrabold text-sm">💬 طلب مباشر</p>
+              <p class="text-red-100">تأكيد فوري عبر واتساب بدون تعقيد</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section id="catalog" class="py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold text-red-600">كل قطعة بسعر 1$</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">تشكيلة المتجر</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="search" placeholder="ابحث عن منتج..." class="w-full pr-10 pl-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-red-500 focus:outline-none text-sm text-slate-900" />
+          </div>
+          <select id="sortSelect" aria-label="ترتيب المنتجات" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-red-500 focus:outline-none text-sm text-slate-800 font-semibold">
+            <option value="default">الأحدث أولاً</option>
+            <option value="likes-desc">الأكثر إعجاباً ❤️</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryFilters" class="flex flex-wrap gap-2">
+        <button data-cat="all" type="button" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-600 text-white cursor-pointer">الكل</button>
+        <button data-cat="أدوات منزلية ومطبخ" type="button" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-red-400 cursor-pointer">أدوات منزلية ومطبخ</button>
+        <button data-cat="هدايا وتحف" type="button" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-red-400 cursor-pointer">هدايا وتحف</button>
+        <button data-cat="إكسسوارات وعناية" type="button" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-red-400 cursor-pointer">إكسسوارات وعناية</button>
+        <button data-cat="ألعاب وقرطاسية" type="button" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-red-400 cursor-pointer">ألعاب وقرطاسية</button>
+        <button data-cat="عروض خاصة" type="button" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-red-400 cursor-pointer">🔥 عروض خاصة</button>
+        <button data-cat="favorites" type="button" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-red-600 hover:border-red-400 cursor-pointer">مفضلاتي ♥</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      <div id="catalogEmpty" class="hidden text-center py-12 rounded-3xl bg-white border border-slate-200 text-slate-500">
+        لا توجد منتجات متاحة حالياً.
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Info Section -->
+  <section id="info" class="py-10 sm:py-14 border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div>
+        <span class="text-xs font-extrabold text-red-600">تعرّف علينا</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">معلومات المتجر والتوصيل</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2.5">
+          <h3 class="font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-red-600"></i>
+            <span>الموقع والتغطية</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            موقعنا في <strong>صيدا، درعا</strong> مع خدمة توصيل سريعة إلى صيدا، أم المياذن، نصيب، درعا المحطة، درعا البلد والقرى المجاورة.
+          </p>
+          <a id="storeMapsLink" href="https://maps.google.com/?q=Saida,Daraa,Syria" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 hover:underline">
+            <span>فتح الموقع على خرائط جوجل</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2.5">
+          <h3 class="font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="truck" class="w-4 h-4 text-red-600"></i>
+            <span>التوصيل والدفع</span>
+          </h3>
+          <ul class="text-xs text-slate-600 space-y-1">
+            <li>• صيدا: التوصيل خلال 30 دقيقة.</li>
+            <li>• أم المياذن ونصيب: 45 – 60 دقيقة.</li>
+            <li>• درعا المحطة والبلد: 60 – 120 دقيقة.</li>
+          </ul>
+          <p class="text-[11px] text-slate-500">التوصيل مأجور حسب المنطقة، والدفع عند الاستلام أو عبر شام كاش.</p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2.5">
+          <h3 class="font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4 text-green-600"></i>
+            <span>تواصل وقناة العروض</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">تابع أحدث البضائع الواصلة يومياً بسعر 1$ عبر قناتنا على واتساب وصفحاتنا.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a id="channelLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-green-50 border border-green-200 text-green-700 text-xs font-bold">قناة العروض</a>
+            <a id="igLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-bold">إنستغرام</a>
+            <a id="fbLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-bold">فيسبوك</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 bg-slate-900 text-slate-300 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <p>ون دولار صيدا — صيدا، درعا © <span id="footerYear"></span></p>
+      <div class="flex items-center gap-4">
+        <a id="footerWaLink" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-white">واتساب المتجر</a>
+        <a href="#hero" class="hover:text-red-400">العودة للأعلى ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="lightboxBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-2xl">
+      <button id="lightboxCloseBtn" type="button" aria-label="إغلاق نافذة عرض المنتج" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-white/90 text-slate-900 shadow flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[60vh] object-cover bg-slate-100" />
+      <div class="p-5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="lightboxTitle" class="text-lg font-black text-slate-900"></h3>
+          <span id="lightboxPrice" class="text-sm font-black px-3 py-1 rounded-lg bg-red-600 text-white shrink-0"></span>
+        </div>
+        <p id="lightboxDesc" class="text-xs sm:text-sm text-slate-600"></p>
+        <div class="pt-2">
+          <button id="lightboxAddBtn" type="button" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm cursor-pointer">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50">
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="absolute inset-y-0 left-0 w-full max-w-md bg-white border-r border-slate-200 flex flex-col shadow-2xl">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-red-600"></i>
+          <span>سلة الطلبات</span>
+        </h3>
+        <div class="flex items-center gap-2">
+          <button id="clearCartBtn" type="button" class="text-xs text-red-600 hover:text-red-700 font-bold cursor-pointer">إفراغ السلة</button>
+          <button id="closeCartBtn" type="button" aria-label="إغلاق سلة الطلبات" class="p-2 rounded-xl bg-slate-100 text-slate-700 cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+
+      <div class="p-4 sm:p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+        <div class="flex items-center justify-between text-base font-black">
+          <span class="text-slate-700">المجموع الكلي</span>
+          <span id="cartTotalPrice" class="text-red-600">1$</span>
+        </div>
+        <button id="openCheckoutBtn" type="button" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm cursor-pointer transition">
+          تأكيد الطلب عبر واتساب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div id="checkoutBackdrop" class="fixed inset-0 bg-black/65 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg rounded-3xl bg-white border border-slate-200 p-5 sm:p-6 shadow-2xl my-8 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-lg font-black text-slate-900">تأكيد الطلب عبر واتساب</h3>
+        <button id="closeCheckoutBtn" type="button" aria-label="إغلاق نموذج الطلب" class="p-2 rounded-xl bg-slate-100 text-slate-700 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="checkoutForm" class="space-y-3.5 text-sm">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="custName" class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل *</label>
+            <input id="custName" type="text" required placeholder="مثال: أحمد المحمد" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+          </div>
+          <div>
+            <label for="custPhone" class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف *</label>
+            <input id="custPhone" type="tel" required placeholder="09xxxxxxxx" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="deliveryArea" class="block text-xs font-bold text-slate-700 mb-1">منطقة التوصيل *</label>
+            <select id="deliveryArea" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900">
+              <option value="">اختر المنطقة...</option>
+              <option value="صيدا">صيدا</option>
+              <option value="أم المياذن">أم المياذن</option>
+              <option value="نصيب">نصيب</option>
+              <option value="درعا المحطة">درعا المحطة</option>
+              <option value="درعا البلد">درعا البلد</option>
+              <option value="منطقة أخرى في درعا">منطقة أخرى في درعا</option>
+            </select>
+          </div>
+          <div>
+            <label for="paymentMethod" class="block text-xs font-bold text-slate-700 mb-1">طريقة الدفع</label>
+            <select id="paymentMethod" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900">
+              <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+              <option value="شام كاش داخل سوريا">شام كاش داخل سوريا</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="deliveryAddress" class="block text-xs font-bold text-slate-700 mb-1">العنوان التفصيلي</label>
+          <input id="deliveryAddress" type="text" placeholder="الحي، الشارع، أقرب معلم..." class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="getLocationBtn" type="button" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-xs font-bold text-red-600 flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span>تحديد موقعي على خرائط جوجل</span>
+          </button>
+          <span id="locationStatus" class="text-xs text-green-600 font-semibold"></span>
+        </div>
+
+        <div>
+          <label for="orderNotes" class="block text-xs font-bold text-slate-700 mb-1">ملاحظات إضافية (اختياري)</label>
+          <textarea id="orderNotes" rows="2" placeholder="تحديد لون مفضل أو وقت توصيل معين..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900"></textarea>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm cursor-pointer">
+            إرسال الطلب عبر واتساب
+          </button>
+          <button id="copyOrderBtn" type="button" class="px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm cursor-pointer">
+            نسخ النص
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl"></div>
+
+  <script>
+    const DEFAULT_DATA = {
+      settings: {
+        storeName: 'ون دولار صيدا',
+        exchangeRate: 15000,
+        whatsappMain: '963900000000',
+        channelUrl: '#',
+        instagramUrl: '#',
+        facebookUrl: '#',
+        mapsUrl: 'https://maps.google.com/?q=Saida,Daraa,Syria'
+      },
+      products: []
+    };
+
+    const state = {
+      data: structuredClone(DEFAULT_DATA),
+      cart: [],
+      favorites: [],
+      category: 'all',
+      search: '',
+      sort: 'default',
+      locationUrl: '',
+      lightboxProductId: null
+    };
+
+    function formatMoney(usdAmount) {
+      const num = Number(usdAmount) || 1;
+      const usdStr = `${Number.isInteger(num) ? num : num.toFixed(2)}$`;
+      const rate = Number(state.data.settings?.exchangeRate || 0);
+      if (rate > 0) {
+        const syp = Math.round(num * rate).toLocaleString('en-US');
+        return `${usdStr} • ${syp} ل.س`;
+      }
+      return usdStr;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function saveCart() {
+      localStorage.setItem('onedollar_cart_v2', JSON.stringify(state.cart));
+      updateCartBadge();
+    }
+
+    function loadLocalState() {
+      try {
+        const c = JSON.parse(localStorage.getItem('onedollar_cart_v2') || '[]');
+        if (Array.isArray(c)) state.cart = c;
+        const f = JSON.parse(localStorage.getItem('onedollar_favs_v2') || '[]');
+        if (Array.isArray(f)) state.favorites = f;
+      } catch (_) {}
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const totalQty = state.cart.reduce((s, i) => s + (i.qty || 1), 0);
+      document.getElementById('cartCountBadge').textContent = totalQty;
+    }
+
+    async function loadStoreData() {
+      try {
+        const res = await fetch(`data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.products)) {
+            state.data = {
+              ...DEFAULT_DATA,
+              ...json,
+              settings: { ...DEFAULT_DATA.settings, ...(json.settings || {}) }
+            };
+          }
+        }
+      } catch (_) {}
+      applySettingsToUI();
+      renderCatalog();
+    }
+
+    function applySettingsToUI() {
+      const s = state.data.settings || {};
+      const rate = Number(s.exchangeRate || 0);
+      const pill = document.getElementById('heroRatePill');
+      if (pill) {
+        if (rate > 0) {
+          pill.textContent = `سعر الصرف المعتمد: 1$ = ${rate.toLocaleString('en-US')} ل.س`;
+          pill.classList.remove('hidden');
+        } else {
+          pill.classList.add('hidden');
+        }
+      }
+      const setHref = (id, url) => {
+        const el = document.getElementById(id);
+        if (el && url) el.href = url;
+      };
+      setHref('storeMapsLink', s.mapsUrl);
+      setHref('channelLink', s.channelUrl);
+      setHref('igLink', s.instagramUrl);
+      setHref('fbLink', s.facebookUrl);
+      if (s.whatsappMain) setHref('footerWaLink', `https://wa.me/${s.whatsappMain}`);
+    }
+
+    function getFilteredProducts() {
+      let list = [...(state.data.products || [])];
+      if (state.category === 'favorites') {
+        list = list.filter(p => state.favorites.includes(p.id));
+      } else if (state.category !== 'all') {
+        list = list.filter(p => p.category === state.category);
+      }
+      if (state.search.trim()) {
+        const q = state.search.trim().toLowerCase();
+        list = list.filter(p => (p.name + ' ' + p.desc + ' ' + p.category).toLowerCase().includes(q));
+      }
+      if (state.sort === 'likes-desc') list.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+      return list;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const empty = document.getElementById('catalogEmpty');
+      const items = getFilteredProducts();
+      grid.innerHTML = '';
+      if (!items.length) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      items.forEach(p => {
+        const price = Number(p.price) || 1;
+        const isFav = state.favorites.includes(p.id);
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-white border border-slate-200 hover:border-red-400 hover:shadow-lg overflow-hidden flex flex-col transition group';
+        card.innerHTML = `
+          <div class="relative aspect-[4/5] bg-slate-100 overflow-hidden">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-pointer" data-zoom="${p.id}" />
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-sm text-[11px] font-bold text-slate-800 border border-slate-200 shadow-sm">${p.category}</span>
+            <button type="button" data-fav="${p.id}" aria-label="إضافة للمفضلة" class="absolute top-3 left-3 w-8 h-8 rounded-full bg-white/90 shadow flex items-center justify-center text-sm cursor-pointer">${isFav ? '❤️' : '🤍'}</button>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base line-clamp-1">${p.name}</h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${p.desc || ''}</p>
+            </div>
+            <div class="space-y-2.5">
+              <div class="inline-block px-3 py-1 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs sm:text-sm font-black">${formatMoney(price)}</div>
+              <div class="flex gap-2">
+                <button type="button" data-add="${p.id}" class="flex-1 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs cursor-pointer transition">أضف للسلة</button>
+                <button type="button" data-buy="${p.id}" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer">اطلب الآن</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function addToCart(item) {
+      const existing = state.cart.find(c => c.id === item.id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ ...item, qty: 1 });
+      saveCart();
+      renderCart();
+      showToast(`تمت إضافة «${item.name}» إلى السلة`);
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const totalEl = document.getElementById('cartTotalPrice');
+      container.innerHTML = '';
+      if (!state.cart.length) {
+        container.innerHTML = '<p class="text-center text-slate-400 text-sm py-10">سلة الطلبات فارغة حالياً.</p>';
+        totalEl.textContent = formatMoney(0).replace('1$', '0$');
+        if (state.cart.length === 0) totalEl.textContent = '0$';
+        return;
+      }
+      let total = 0;
+      state.cart.forEach((item, idx) => {
+        total += item.price * item.qty;
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="font-bold text-slate-900 text-sm truncate">${item.name}</p>
+            <p class="text-xs text-red-600 font-extrabold mt-0.5">${formatMoney(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-cart-dec="${idx}" aria-label="إنقاص الكمية" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold cursor-pointer">-</button>
+            <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+            <button type="button" data-cart-inc="${idx}" aria-label="زيادة الكمية" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold cursor-pointer">+</button>
+            <button type="button" data-cart-del="${idx}" aria-label="حذف المنتج" class="w-7 h-7 rounded-lg bg-red-50 text-red-600 font-bold cursor-pointer mr-1">×</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+      totalEl.textContent = formatMoney(total);
+    }
+
+    function buildWhatsAppMessage() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const area = document.getElementById('deliveryArea').value;
+      const payment = document.getElementById('paymentMethod').value;
+      const address = document.getElementById('deliveryAddress').value.trim();
+      const notes = document.getElementById('orderNotes').value.trim();
+
+      let total = 0;
+      const itemLines = state.cart.map((i, idx) => {
+        total += i.price * i.qty;
+        const hasMetaInName = i.meta && i.name.includes(i.meta);
+        const catText = (i.meta && !hasMetaInName) ? ` (${i.meta})` : '';
+        return `${idx + 1}. ${i.name}${catText} — العدد: ${i.qty} — السعر: ${formatMoney(i.price * i.qty)}`;
+      });
+
+      const lines = [
+        `🛍️ *طلب جديد — ون دولار صيدا*`,
+        `────────────────`,
+        ...itemLines,
+        `────────────────`,
+        `💰 *المجموع الكلي:* ${formatMoney(total)}`,
+        `👤 *الاسم:* ${name}`,
+        `📞 *الهاتف:* ${phone}`,
+        `📍 *المنطقة:* ${area}`,
+        `💳 *طريقة الدفع:* ${payment}`
+      ];
+      if (address) lines.push(`🏠 *العنوان:* ${address}`);
+      if (state.locationUrl) lines.push(`🗺️ *الموقع على خرائط جوجل:* ${state.locationUrl}`);
+      if (notes) lines.push(`📝 *ملاحظات:* ${notes}`);
+      return lines.join('\n');
+    }
+
+    // Event Listeners
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.getElementById('categoryFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-red-400 cursor-pointer';
+      });
+      btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-600 text-white cursor-pointer';
+      renderCatalog();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById('catalogGrid').addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-add]');
+      const buyBtn = e.target.closest('[data-buy]');
+      const favBtn = e.target.closest('[data-fav]');
+      const zoomImg = e.target.closest('[data-zoom]');
+
+      if (addBtn || buyBtn) {
+        const id = (addBtn || buyBtn).dataset.add || (addBtn || buyBtn).dataset.buy;
+        const p = state.data.products.find(x => x.id === id);
+        if (!p) return;
+        addToCart({ id: p.id, name: p.name, meta: p.category, price: Number(p.price) || 1 });
+        if (buyBtn) document.getElementById('cartDrawer').classList.remove('hidden');
+      } else if (favBtn) {
+        const id = favBtn.dataset.fav;
+        if (state.favorites.includes(id)) state.favorites = state.favorites.filter(x => x !== id);
+        else state.favorites.push(id);
+        localStorage.setItem('onedollar_favs_v2', JSON.stringify(state.favorites));
+        renderCatalog();
+      } else if (zoomImg) {
+        const p = state.data.products.find(x => x.id === zoomImg.dataset.zoom);
+        if (!p) return;
+        state.lightboxProductId = p.id;
+        document.getElementById('lightboxImg').src = p.image;
+        document.getElementById('lightboxImg').alt = p.name;
+        document.getElementById('lightboxTitle').textContent = p.name;
+        document.getElementById('lightboxPrice').textContent = formatMoney(p.price);
+        document.getElementById('lightboxDesc').textContent = p.desc || '';
+        document.getElementById('lightboxModal').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('lightboxCloseBtn').addEventListener('click', () => document.getElementById('lightboxModal').classList.add('hidden'));
+    document.getElementById('lightboxBackdrop').addEventListener('click', () => document.getElementById('lightboxModal').classList.add('hidden'));
+    document.getElementById('lightboxAddBtn').addEventListener('click', () => {
+      const p = state.data.products.find(x => x.id === state.lightboxProductId);
+      if (p) addToCart({ id: p.id, name: p.name, meta: p.category, price: Number(p.price) || 1 });
+      document.getElementById('lightboxModal').classList.add('hidden');
+    });
+
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      renderCart();
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    });
+    document.getElementById('closeCartBtn').addEventListener('click', () => document.getElementById('cartDrawer').classList.add('hidden'));
+    document.getElementById('cartBackdrop').addEventListener('click', () => document.getElementById('cartDrawer').classList.add('hidden'));
+    document.getElementById('clearCartBtn').addEventListener('click', () => {
+      state.cart = [];
+      saveCart();
+      renderCart();
+    });
+
+    document.getElementById('cartItemsContainer').addEventListener('click', (e) => {
+      const inc = e.target.closest('[data-cart-inc]');
+      const dec = e.target.closest('[data-cart-dec]');
+      const del = e.target.closest('[data-cart-del]');
+      if (inc) state.cart[inc.dataset.cartInc].qty += 1;
+      else if (dec) {
+        const idx = dec.dataset.cartDec;
+        if (state.cart[idx].qty > 1) state.cart[idx].qty -= 1;
+        else state.cart.splice(idx, 1);
+      } else if (del) state.cart.splice(del.dataset.cartDel, 1);
+      else return;
+      saveCart();
+      renderCart();
+    });
+
+    document.getElementById('openCheckoutBtn').addEventListener('click', () => {
+      if (!state.cart.length) { showToast('سلة الطلبات فارغة.'); return; }
+      document.getElementById('cartDrawer').classList.add('hidden');
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    });
+    document.getElementById('closeCheckoutBtn').addEventListener('click', () => document.getElementById('checkoutModal').classList.add('hidden'));
+    document.getElementById('checkoutBackdrop').addEventListener('click', () => document.getElementById('checkoutModal').classList.add('hidden'));
+
+    document.getElementById('getLocationBtn').addEventListener('click', () => {
+      const st = document.getElementById('locationStatus');
+      if (!navigator.geolocation) { st.textContent = 'المتصفح لا يدعم تحديد الموقع.'; return; }
+      st.textContent = 'جاري تحديد الموقع...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.locationUrl = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+          st.textContent = 'تم إرفاق الموقع بنجاح ✓';
+        },
+        () => { st.textContent = 'تعذر الوصول للموقع، اكتب العنوان يدوياً.'; }
+      );
+    });
+
+    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = buildWhatsAppMessage();
+      const phone = state.data.settings?.whatsappMain || '963900000000';
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    document.getElementById('copyOrderBtn').addEventListener('click', async () => {
+      const form = document.getElementById('checkoutForm');
+      if (!form.reportValidity()) return;
+      await navigator.clipboard.writeText(buildWhatsAppMessage());
+      showToast('تم نسخ تفاصيل الطلب بنجاح.');
+    });
+
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+    loadLocalState();
+    loadStoreData();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

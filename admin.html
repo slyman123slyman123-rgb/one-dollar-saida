@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة التاجر | ون دولار صيدا</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-padding-top: 92px; }
+    body { font-family: 'Cairo', system-ui, -apple-system, sans-serif; background-color: #f8fafc; color: #111827; overflow-x: hidden; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+  <!-- Merchant Lock Modal -->
+  <div id="merchantLockModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="relative w-full max-w-sm rounded-3xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h1 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="lock" class="w-5 h-5 text-red-600"></i>
+          <span>لوحة تاجر ون دولار صيدا</span>
+        </h1>
+      </div>
+      <form id="merchantLockForm" class="space-y-4">
+        <div>
+          <label for="merchantPinInput" class="block text-xs font-bold text-slate-700 mb-1.5">أدخل رمز الدخول السري (الافتراضي: 1234)</label>
+          <input id="merchantPinInput" type="password" inputmode="numeric" required placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-red-500 focus:outline-none text-center text-lg tracking-widest text-slate-900" />
+          <p id="merchantLockError" class="hidden text-xs text-red-600 font-semibold mt-1.5">رمز الدخول غير صحيح.</p>
+        </div>
+        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm cursor-pointer">
+          فتح لوحة التحكم
+        </button>
+        <a href="./" class="block text-center text-xs text-slate-500 hover:text-red-600 pt-1">العودة إلى واجهة المتجر ↗</a>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <main id="adminDashboard" class="hidden max-w-5xl mx-auto px-4 py-8 space-y-6">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-red-600 text-white font-black flex items-center justify-center text-base shadow">1$</span>
+        <div>
+          <h2 class="text-xl font-black text-slate-900">لوحة تحكم تاجر — ون دولار صيدا</h2>
+          <p class="text-xs text-slate-500">إدارة منتجات 1$، سعر الصرف، والنشر الفوري</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="./" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white hover:bg-red-50 border border-slate-200 text-xs font-bold text-red-600 flex items-center gap-1.5">
+          <span>معاينة المتجر</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="lockAdminBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-red-50 border border-slate-200 text-xs font-bold text-slate-700 hover:text-red-600 flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>قفل</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="grid grid-cols-2 gap-3">
+      <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 font-bold">إجمالي منتجات 1$</p>
+        <p id="statProducts" class="text-2xl font-black text-red-600 mt-1">0</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 font-bold">سعر الصرف المعتمد (مقابل 1$)</p>
+        <p id="statRate" class="text-xl font-black text-slate-900 mt-1">—</p>
+      </div>
+    </div>
+
+    <!-- Publish Bar -->
+    <div class="p-4 rounded-2xl bg-red-50 border border-red-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm text-slate-800 font-bold">
+        بعد تعديل المنتجات أو سعر الصرف، اضغط <span class="text-red-600">«حفظ ونشر على GitHub»</span> أو نزّل ملف <code class="text-red-700">data.json</code>.
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="publishGithubBtn" type="button" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm cursor-pointer">
+          حفظ ونشر على GitHub
+        </button>
+        <button id="downloadJsonBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs sm:text-sm cursor-pointer">
+          تنزيل data.json يدوياً
+        </button>
+      </div>
+    </div>
+
+    <!-- Store Settings & Exchange Rate -->
+    <section class="rounded-3xl bg-white border border-slate-200 p-5 sm:p-6 space-y-4 shadow-sm">
+      <h3 class="text-lg font-extrabold text-slate-900">إعدادات المتجر وسعر الصرف</h3>
+      <form id="settingsForm" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+        <div>
+          <label for="setExchangeRate" class="block text-xs font-bold text-red-600 mb-1">سعر صرف 1$ بالليرة السورية (ضع 0 لإخفاء الليرة)</label>
+          <input id="setExchangeRate" type="number" min="0" placeholder="مثال: 15000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-red-300 focus:border-red-500 text-slate-900 font-bold" />
+        </div>
+        <div>
+          <label for="setWhatsapp" class="block text-xs font-bold text-slate-700 mb-1">رقم الواتساب (بدون + مثل 9639...)</label>
+          <input id="setWhatsapp" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+        <div>
+          <label for="setChannel" class="block text-xs font-bold text-slate-700 mb-1">رابط قناة العروض (واتساب)</label>
+          <input id="setChannel" type="url" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+        <div>
+          <label for="setInstagram" class="block text-xs font-bold text-slate-700 mb-1">رابط إنستغرام</label>
+          <input id="setInstagram" type="url" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+        <div>
+          <label for="setFacebook" class="block text-xs font-bold text-slate-700 mb-1">رابط فيسبوك</label>
+          <input id="setFacebook" type="url" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+        <div>
+          <label for="setMaps" class="block text-xs font-bold text-slate-700 mb-1">رابط موقع المحل على خرائط جوجل</label>
+          <input id="setMaps" type="url" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+        <div>
+          <label for="setGithubRepo" class="block text-xs font-bold text-slate-700 mb-1">مستودع GitHub (مثال: user/one-dollar-saida)</label>
+          <input id="setGithubRepo" type="text" placeholder="username/one-dollar-saida" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+        <div>
+          <label for="setGithubToken" class="block text-xs font-bold text-slate-700 mb-1">رمز GitHub Token (يُحفظ في جهازك فقط)</label>
+          <input id="setGithubToken" type="password" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+        <div>
+          <label for="setNewPin" class="block text-xs font-bold text-slate-700 mb-1">تغيير رمز قفل التاجر (اتركه فارغاً للإبقاء)</label>
+          <input id="setNewPin" type="password" inputmode="numeric" placeholder="رمز جديد..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3">
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm cursor-pointer">
+            حفظ الإعدادات
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Add Product Section -->
+    <section class="rounded-3xl bg-white border border-slate-200 p-5 sm:p-6 space-y-4 shadow-sm">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">إضافة منتج جديد</h3>
+        <span class="px-3 py-1 rounded-full bg-red-50 text-red-600 text-xs font-extrabold">السعر الموحد: 1$</span>
+      </div>
+      <form id="addProductForm" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+        <div>
+          <label for="prodName" class="block text-xs font-bold text-slate-700 mb-1">اسم المنتج *</label>
+          <input id="prodName" type="text" required placeholder="مثال: طقم أكواب زجاج" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+        <div>
+          <label for="prodCategory" class="block text-xs font-bold text-slate-700 mb-1">التصنيف *</label>
+          <select id="prodCategory" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900">
+            <option value="أدوات منزلية ومطبخ">أدوات منزلية ومطبخ</option>
+            <option value="هدايا وتحف">هدايا وتحف</option>
+            <option value="إكسسوارات وعناية">إكسسوارات وعناية</option>
+            <option value="ألعاب وقرطاسية">ألعاب وقرطاسية</option>
+            <option value="عروض خاصة">عروض خاصة</option>
+          </select>
+        </div>
+        <div>
+          <label for="prodDesc" class="block text-xs font-bold text-slate-700 mb-1">وصف مختصر *</label>
+          <input id="prodDesc" type="text" required placeholder="خامة ممتازة ومناسبة للاستخدام اليومي..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+        <div>
+          <label for="prodImageFile" class="block text-xs font-bold text-slate-700 mb-1">رفع صورة المنتج (تُضغط تلقائياً WebP)</label>
+          <input id="prodImageFile" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-red-50 file:text-red-600 file:font-bold" />
+        </div>
+        <div>
+          <label for="prodImageUrl" class="block text-xs font-bold text-slate-700 mb-1">أو رابط / مسار الصورة (مثل images/item.webp)</label>
+          <input id="prodImageUrl" type="text" placeholder="images/cup.webp" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900" />
+        </div>
+        <div class="flex items-end">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm cursor-pointer">
+            + إضافة المنتج (1$)
+          </button>
+        </div>
+      </form>
+
+      <!-- Products List -->
+      <div id="adminProductsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2"></div>
+    </section>
+  </main>
+
+  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl"></div>
+
+  <script>
+    const DEFAULT_PIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+    let storeData = {
+      settings: {
+        storeName: 'ون دولار صيدا',
+        exchangeRate: 15000,
+        whatsappMain: '963900000000',
+        channelUrl: '#',
+        instagramUrl: '#',
+        facebookUrl: '#',
+        mapsUrl: 'https://maps.google.com/?q=Saida,Daraa,Syria'
+      },
+      products: []
+    };
+
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    function compressImageFile(file, maxWidth = 560, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const webp = canvas.toDataURL('image/webp', quality);
+            resolve(webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function saveDraftLocal() {
+      localStorage.setItem('onedollar_admin_draft_v2', JSON.stringify(storeData));
+      renderAll();
+    }
+
+    async function loadInitialData() {
+      const localDraft = localStorage.getItem('onedollar_admin_draft_v2');
+      try {
+        const res = await fetch(`data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.products)) storeData = json;
+        } else if (localDraft) {
+          storeData = JSON.parse(localDraft);
+        }
+      } catch (_) {
+        if (localDraft) storeData = JSON.parse(localDraft);
+      }
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById('statProducts').textContent = storeData.products.length;
+      const rate = Number(storeData.settings?.exchangeRate || 0);
+      document.getElementById('statRate').textContent = rate > 0 ? `${rate.toLocaleString('en-US')} ل.س` : 'دولار فقط (1$)';
+
+      const pList = document.getElementById('adminProductsList');
+      pList.innerHTML = storeData.products.map((p, idx) => `
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+          <img src="${p.image}" alt="${p.name}" class="w-14 h-16 rounded-xl object-cover bg-white border border-slate-200 shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="font-bold text-slate-900 text-xs sm:text-sm truncate">${p.name}</p>
+            <p class="text-[11px] text-slate-500">${p.category} • <span class="text-red-600 font-extrabold">1$</span></p>
+          </div>
+          <button type="button" data-del-prod="${idx}" aria-label="حذف المنتج" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold cursor-pointer">حذف</button>
+        </div>
+      `).join('');
+
+      const s = storeData.settings || {};
+      document.getElementById('setExchangeRate').value = s.exchangeRate ?? 0;
+      document.getElementById('setWhatsapp').value = s.whatsappMain || '';
+      document.getElementById('setChannel').value = s.channelUrl || '';
+      document.getElementById('setInstagram').value = s.instagramUrl || '';
+      document.getElementById('setFacebook').value = s.facebookUrl || '';
+      document.getElementById('setMaps').value = s.mapsUrl || '';
+      document.getElementById('setGithubRepo').value = localStorage.getItem('onedollar_gh_repo') || '';
+      document.getElementById('setGithubToken').value = localStorage.getItem('onedollar_gh_token') || '';
+    }
+
+    document.getElementById('merchantLockForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('merchantPinInput').value.trim();
+      const hash = await sha256(pin);
+      const savedHash = localStorage.getItem('onedollar_pin_hash') || DEFAULT_PIN_HASH;
+      if (hash === savedHash) {
+        document.getElementById('merchantLockModal').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        document.getElementById('merchantLockError').classList.add('hidden');
+        loadInitialData();
+      } else {
+        document.getElementById('merchantLockError').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('lockAdminBtn').addEventListener('click', () => {
+      document.getElementById('merchantPinInput').value = '';
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('merchantLockModal').classList.remove('hidden');
+    });
+
+    document.getElementById('addProductForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('prodImageFile');
+      let imgUrl = document.getElementById('prodImageUrl').value.trim();
+      if (fileInput.files && fileInput.files[0]) {
+        imgUrl = await compressImageFile(fileInput.files[0]);
+      }
+      if (!imgUrl) {
+        imgUrl = 'https://placehold.co/520x650/fef2f2/dc2626?text=1%24+Item';
+      }
+      storeData.products.unshift({
+        id: 'od-' + Date.now(),
+        name: document.getElementById('prodName').value.trim(),
+        price: 1,
+        category: document.getElementById('prodCategory').value,
+        desc: document.getElementById('prodDesc').value.trim(),
+        likes: 0,
+        image: imgUrl
+      });
+      e.target.reset();
+      saveDraftLocal();
+      showToast('تمت إضافة المنتج بسعر 1$ (اضغط النشر ليظهر للزبائن).');
+    });
+
+    document.getElementById('adminProductsList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-del-prod]');
+      if (!btn) return;
+      storeData.products.splice(Number(btn.dataset.delProd), 1);
+      saveDraftLocal();
+    });
+
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      storeData.settings = {
+        ...storeData.settings,
+        exchangeRate: Number(document.getElementById('setExchangeRate').value || 0),
+        whatsappMain: document.getElementById('setWhatsapp').value.trim(),
+        channelUrl: document.getElementById('setChannel').value.trim() || '#',
+        instagramUrl: document.getElementById('setInstagram').value.trim() || '#',
+        facebookUrl: document.getElementById('setFacebook').value.trim() || '#',
+        mapsUrl: document.getElementById('setMaps').value.trim() || 'https://maps.google.com/?q=Saida,Daraa,Syria'
+      };
+      const repo = document.getElementById('setGithubRepo').value.trim();
+      const token = document.getElementById('setGithubToken').value.trim();
+      if (repo) localStorage.setItem('onedollar_gh_repo', repo);
+      if (token) localStorage.setItem('onedollar_gh_token', token);
+      const newPin = document.getElementById('setNewPin').value.trim();
+      if (newPin) {
+        localStorage.setItem('onedollar_pin_hash', await sha256(newPin));
+        document.getElementById('setNewPin').value = '';
+      }
+      saveDraftLocal();
+      showToast('تم حفظ الإعدادات وسعر الصرف محلياً.');
+    });
+
+    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(storeData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'data.json';
+      a.click();
+    });
+
+    document.getElementById('publishGithubBtn').addEventListener('click', async () => {
+      const repo = localStorage.getItem('onedollar_gh_repo');
+      const token = localStorage.getItem('onedollar_gh_token');
+      if (!repo || !token) {
+        showToast('أدخل اسم المستودع ورمز GitHub Token في الإعدادات أولاً.');
+        return;
+      }
+      const apiUrl = `https://api.github.com/repos/${repo}/contents/data.json`;
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      try {
+        let sha;
+        const getRes = await fetch(apiUrl + '?t=' + Date.now(), { headers, cache: 'no-store' });
+        if (getRes.ok) sha = (await getRes.json()).sha;
+        const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(storeData))));
+        const body = { message: 'تحديث بيانات متجر ون دولار صيدا', content: contentB64 };
+        if (sha) body.sha = sha;
+        const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+        if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+        showToast('تم النشر على GitHub بنجاح! سيظهر للزبائن خلال دقيقة.');
+      } catch (err) {
+        showToast('فشل النشر على GitHub: تأكد من المستودع وصلاحية الـ Token.');
+      }
+    });
+
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
